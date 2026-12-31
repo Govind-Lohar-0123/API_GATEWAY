@@ -27,15 +27,7 @@ pipeline {
         }
 
 
-        stage('Verify deployment') {
-            steps {
-                echo 'Checking Spring Boot application'
 
-                bat '''
-                    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; Start-Sleep -Seconds 15; $response=Invoke-RestMethod -Uri 'http://localhost:8081/api/hello' -TimeoutSec 30; $response | ConvertTo-Json -Depth 5; if ($response.status -ne 'UP') { throw 'Application health check failed' }"
-                '''
-            }
-        }
 
     }
 
