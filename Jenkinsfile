@@ -6,15 +6,18 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Jenkins has checked out the repository configured in this Pipeline job.'
             }
         }
 
+
         stage('Build Docker image and run tests') {
             steps {
                 echo 'Docker builds the Maven stage. The Dockerfile runs mvn clean package, including tests.'
+
                 bat 'docker compose build app'
             }
         }
@@ -22,6 +25,7 @@ pipeline {
         stage('Deploy container') {
             steps {
                 echo 'Start or replace the application container.'
+                bat 'docker compose down'
                 bat 'docker compose up -d --remove-orphans'
             }
         }
