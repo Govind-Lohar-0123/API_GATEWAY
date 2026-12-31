@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: jenkins-docker-demo:latest
+    container_name: jenkins-docker-demo
+    ports:
+      # Host port 8081 maps to port 8080 inside the container.
+      # Jenkins commonly uses host port 8080, so we avoid that conflict.
+      - "8081:8080"
+    restart: unless-stopped
